@@ -2,6 +2,8 @@
 
 这份文件记录本机 MySQL 的安装位置，以及 FastAPI、SQLAlchemy 的项目侧连接配置。`D:\Tools\...` 仅是当前环境示例；通用安装、SQL 与排错知识以 [MySQL 专题](../../../04-数据库与中间件/MySQL/README.md) 为准。
 
+> 安全提示：本文记录的空密码 `root` 只能临时用于学习，并且必须先确认 MySQL 仅允许本机访问。当前 `my.ini` 片段没有展示 `bind-address`，不能据此假设服务未对外监听；请实际核对监听地址、防火墙和账号 Host。不要把这种账号配置复制到真实项目，开始综合练习前应创建受限应用账号并设置强密码。
+
 ## 安装信息
 
 MySQL 版本：
@@ -88,6 +90,8 @@ D:\Tools\mysql-8.4.8-winx64\bin\mysqladmin.exe -uroot shutdown
 
 当前 root 用户是空密码。
 
+这是当前本机状态的如实记录，不是推荐配置。确认学习环境可用后，应尽快设置密码；真实应用不要直接使用 `root`。
+
 登录命令：
 
 ```bash
@@ -136,6 +140,17 @@ SHOW DATABASES;
 USE fastapi_study;
 ```
 
+建议另外创建应用账号，并只授予运行接口所需权限。下面的密码只是占位符，执行前应替换为本机生成的强密码：
+
+```sql
+CREATE USER 'fastapi_app'@'127.0.0.1' IDENTIFIED BY '<替换为强密码>';
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON fastapi_study.*
+TO 'fastapi_app'@'127.0.0.1';
+```
+
+Alembic 迁移需要建表、改表等 DDL 权限。正式环境应让部署流程使用单独的迁移身份，不要为了方便给长期运行的 Web 应用授予全局权限。
+
 ## Python 项目依赖
 
 当前项目虚拟环境位置：
@@ -159,28 +174,36 @@ python -m pip install SQLAlchemy pymysql
 
 ## SQLAlchemy 连接地址
 
-如果 root 没有密码：
+下面这个地址仅用于如实对应当前本机的临时空密码环境：
 
 ```python
 DATABASE_URL = "mysql+pymysql://root:@127.0.0.1:3306/fastapi_study?charset=utf8mb4"
 ```
 
-如果 root 设置了密码，例如密码是 `123456`：
+真实代码应从环境变量读取使用受限账号的 URL，例如：
 
-```python
-DATABASE_URL = "mysql+pymysql://root:123456@127.0.0.1:3306/fastapi_study?charset=utf8mb4"
+```powershell
+$env:DATABASE_URL = "mysql+pymysql://fastapi_app:<URL编码后的密码>@127.0.0.1:3306/fastapi_study?charset=utf8mb4"
 ```
+
+用户名或密码包含 `@`、`:`、`/` 等保留字符时，必须进行 URL 编码，或使用 SQLAlchemy `URL.create()` 构造连接信息。
 
 ## FastAPI 中常见配置写法
 
 ```python
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-DATABASE_URL = "mysql+pymysql://root:@127.0.0.1:3306/fastapi_study?charset=utf8mb4"
+DATABASE_URL = os.environ["DATABASE_URL"]
 
-engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    expire_on_commit=False,
+)
 ```
 
 ## 常见问题
@@ -255,3 +278,5 @@ port=3307
 4. 创建 ORM 模型。
 5. 实现增删改查。
 6. 再学习 Alembic 数据库迁移。
+
+继续学习：[05 数据库与 ORM 模块导航](./README.md)。
