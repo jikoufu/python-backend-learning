@@ -4,10 +4,13 @@ MySQL 是后端、测开、质量工程岗位最常被问到的数据库。学�
 
 ## 推荐学习顺序
 
-1. [01-MySQL安装配置与本机信息.md](</D:/PycharmProjects/python后端学习/005-中间件学习/02-MySQL/01-MySQL安装配置与本机信息.md>)
-2. [02-SQL基础与表设计.md](</D:/PycharmProjects/python后端学习/005-中间件学习/02-MySQL/02-SQL基础与表设计.md>)
-3. [03-索引事务锁与MVCC.md](</D:/PycharmProjects/python后端学习/005-中间件学习/02-MySQL/03-索引事务锁与MVCC.md>)
-4. [04-Python集成与排错.md](</D:/PycharmProjects/python后端学习/005-中间件学习/02-MySQL/04-Python集成与排错.md>)
+1. [01-MySQL安装配置与本机信息.md](</D:/PycharmProjects/python后端学习/005-中间件学习/01-MySQL/01-MySQL安装配置与本机信息.md>)
+2. [02-SQL基础与表设计.md](</D:/PycharmProjects/python后端学习/005-中间件学习/01-MySQL/02-SQL基础与表设计.md>)
+3. [03-索引事务锁与MVCC.md](</D:/PycharmProjects/python后端学习/005-中间件学习/01-MySQL/03-索引事务锁与MVCC.md>)
+4. [04-Python集成与排错.md](</D:/PycharmProjects/python后端学习/005-中间件学习/01-MySQL/04-Python集成与排错.md>)
+5. [05-SQL基础必学.md](</D:/PycharmProjects/python后端学习/005-中间件学习/01-MySQL/05-SQL基础必学.md>)
+6. [06-表设计与索引优化详解.md](</D:/PycharmProjects/python后端学习/005-中间件学习/01-MySQL/06-表设计与索引优化详解.md>)
+7. [07-事务并发锁与MVCC详解.md](</D:/PycharmProjects/python后端学习/005-中间件学习/01-MySQL/07-事务并发锁与MVCC详解.md>)
 
 ## 学完后你应该能做到
 
@@ -17,4 +20,3 @@ MySQL 是后端、测开、质量工程岗位最常被问到的数据库。学�
 - 能用 `EXPLAIN` 分析慢 SQL。
 - 能解释事务、隔离级别、锁、MVCC。
 - 能用 Python / SQLAlchemy 连接 MySQL。
-
